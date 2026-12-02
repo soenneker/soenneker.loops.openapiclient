@@ -3,7 +3,7 @@
   "info": {
     "title": "Loops OpenAPI Spec",
     "description": "This is the OpenAPI Spec for the [Loops API](https://loops.so/docs/api).",
-    "version": "1.24.0"
+    "version": "1.25.1"
   },
   "servers": [
     {
@@ -53,6 +53,10 @@
     {
       "name": "Event patterns",
       "description": "View workflow event patterns"
+    },
+    {
+      "name": "Feedback",
+      "description": "Send feedback to the Loops team"
     },
     {
       "name": "Footers",
@@ -2554,6 +2558,70 @@
         "security": [{ "apiKey": [] }]
       }
     },
+    "/v1/feedback": {
+      "post": {
+        "operationId": "sendFeedback",
+        "tags": ["Feedback"],
+        "summary": "Send feedback",
+        "description": "Send feedback to the Loops team. Use this to report a missing capability or feature request, a bug, or something confusing in the API. A team can send 20 reports in a rolling 24 hour window.",
+        "x-mint": {
+          "href": "/api-reference/send-feedback",
+          "content": "Use this endpoint to report a missing capability or feature request, a bug, or something confusing in the API.\n\nA team can send 20 reports in a rolling 24 hour window.",
+          "metadata": {
+            "description": "Send feedback about the API to the Loops team."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendFeedbackBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Feedback saved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendFeedbackResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackFailureResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key."
+          },
+          "405": {
+            "description": "Wrong HTTP request method."
+          },
+          "429": {
+            "description": "Your team has reached its limit of feedback reports in the last 24 hours.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackFailureResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "apiKey": [] }]
+      }
+    },
     "/v1/footers": {
       "get": {
         "operationId": "listFooters",
@@ -4441,10 +4509,10 @@
         "operationId": "createUpload",
         "tags": ["Uploads"],
         "summary": "Create an upload",
-        "description": "Request a pre-signed URL to upload an image asset. Upload the file with an HTTP `PUT` to the returned `presignedUrl` (sending the same `Content-Type` and `Content-Length`), then call `/uploads/{emailAssetId}/complete` to finalize the asset.",
+        "description": "Request a pre-signed URL to upload an image asset. Upload the file with an HTTP `PUT` to the returned `presignedUrl` (sending the same `Content-Type` and `Content-Length`), then call `/uploads/{emailAssetId}/complete` to finalize the asset. Each file can be at most **4 MB** (4,000,000 bytes). A larger file is rejected on this request with a `413` status code. Each team can complete **50 uploads** in a rolling 24-hour window. This quota is shared across the API, CLI, and the Loops editor. Only completed uploads count.",
         "x-mint": {
           "href": "/api-reference/create-upload",
-          "content": "Request a pre-signed URL to upload an image asset. Upload the file with an HTTP `PUT` to the returned `presignedUrl` (sending the same `Content-Type` and `Content-Length`), then call [Complete an upload](/api-reference/complete-upload) to finalize the asset.",
+          "content": "Request a pre-signed URL to upload an image asset. Upload the file with an HTTP `PUT` to the returned `presignedUrl` (sending the same `Content-Type` and `Content-Length`), then call [Complete an upload](/api-reference/complete-upload) to finalize the asset.\n\n<Note>\nEach file can be at most **4 MB** (4,000,000 bytes). A larger file is rejected on this request with a `413` status code.\n\nEach team can complete **50 uploads** in a rolling 24-hour window. This quota is shared across the API, CLI, and the Loops editor. Only completed uploads count.\n</Note>",
           "metadata": {
             "description": "Request a pre-signed URL to upload an image asset.",
             "sidebarTitle": "Create an upload"
@@ -4522,9 +4590,10 @@
         "operationId": "completeUpload",
         "tags": ["Uploads"],
         "summary": "Complete an upload",
-        "description": "Finalize an image upload after the file has been uploaded to the pre-signed URL. Returns the public URL of the uploaded image asset.",
+        "description": "Finalize an image upload after the file has been uploaded to the pre-signed URL. Returns the public URL of the uploaded image asset. Each team can complete **50 uploads** in a rolling 24-hour window. This quota is shared across the API, CLI, and the Loops editor. Going over the quota returns a `429` status code.",
         "x-mint": {
           "href": "/api-reference/complete-upload",
+          "content": "<Note>\nEach team can complete **50 uploads** in a rolling 24-hour window. This quota is shared across the API, CLI, and the Loops editor. Going over the quota returns a `429` status code.\n</Note>",
           "metadata": {
             "description": "Finalize an image upload after the file has been uploaded to the pre-signed URL."
           }
@@ -9149,6 +9218,61 @@
         "examples": [
           {
             "expectedRevisionId": "clr2e3v4i5s6i7o8n9i0d1e2"
+          }
+        ]
+      },
+      "SendFeedbackBody": {
+        "type": "object",
+        "properties": {
+          "details": {
+            "type": "string",
+            "maxLength": 5000,
+            "description": "The report. Include what you tried, the error text, and the result you expected."
+          },
+          "notifyWhenAvailable": {
+            "type": "boolean",
+            "description": "Set to `true` to ask Loops to email the user when the request ships. Only set this after the user agrees. Default is `false`."
+          }
+        },
+        "required": ["details"],
+        "examples": [
+          {
+            "details": "I tried to send an SMS to a contact. No endpoint sends SMS messages. I expected an endpoint like POST /v1/sms.",
+            "notifyWhenAvailable": true
+          }
+        ]
+      },
+      "SendFeedbackResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "A reply to show to the user."
+          },
+          "notify": {
+            "type": "boolean",
+            "description": "Whether Loops will email the user when the request ships. This is `false` if `notifyWhenAvailable` was not `true`, or if the request used an API key, because an API key has no user to email."
+          }
+        },
+        "required": ["message", "notify"],
+        "examples": [
+          {
+            "message": "Saved. We'll email you when this ships.",
+            "notify": true
+          }
+        ]
+      },
+      "FeedbackFailureResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": ["message"],
+        "examples": [
+          {
+            "message": "details is required."
           }
         ]
       },
