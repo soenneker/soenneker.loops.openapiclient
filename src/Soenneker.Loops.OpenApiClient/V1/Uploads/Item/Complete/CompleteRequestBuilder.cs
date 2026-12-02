@@ -34,7 +34,7 @@ namespace Soenneker.Loops.OpenApiClient.V1.Uploads.Item.Complete
         {
         }
         /// <summary>
-        /// Finalize an image upload after the file has been uploaded to the pre-signed URL. Returns the public URL of the uploaded image asset.
+        /// Finalize an image upload after the file has been uploaded to the pre-signed URL. Returns the public URL of the uploaded image asset. Each team can complete **50 uploads** in a rolling 24-hour window. This quota is shared across the API, CLI, and the Loops editor. Going over the quota returns a `429` status code.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Loops.OpenApiClient.Models.CompleteUploadResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace Soenneker.Loops.OpenApiClient.V1.Uploads.Item.Complete
             return await RequestAdapter.SendAsync<global::Soenneker.Loops.OpenApiClient.Models.CompleteUploadResponse>(requestInfo, global::Soenneker.Loops.OpenApiClient.Models.CompleteUploadResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Finalize an image upload after the file has been uploaded to the pre-signed URL. Returns the public URL of the uploaded image asset.
+        /// Finalize an image upload after the file has been uploaded to the pre-signed URL. Returns the public URL of the uploaded image asset. Each team can complete **50 uploads** in a rolling 24-hour window. This quota is shared across the API, CLI, and the Loops editor. Going over the quota returns a `429` status code.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

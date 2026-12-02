@@ -47,7 +47,7 @@ namespace Soenneker.Loops.OpenApiClient.V1.Uploads
         {
         }
         /// <summary>
-        /// Request a pre-signed URL to upload an image asset. Upload the file with an HTTP `PUT` to the returned `presignedUrl` (sending the same `Content-Type` and `Content-Length`), then call `/uploads/{emailAssetId}/complete` to finalize the asset.
+        /// Request a pre-signed URL to upload an image asset. Upload the file with an HTTP `PUT` to the returned `presignedUrl` (sending the same `Content-Type` and `Content-Length`), then call `/uploads/{emailAssetId}/complete` to finalize the asset. Each file can be at most **4 MB** (4,000,000 bytes). A larger file is rejected on this request with a `413` status code. Each team can complete **50 uploads** in a rolling 24-hour window. This quota is shared across the API, CLI, and the Loops editor. Only completed uploads count.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Loops.OpenApiClient.Models.CreateUploadResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -76,7 +76,7 @@ namespace Soenneker.Loops.OpenApiClient.V1.Uploads
             return await RequestAdapter.SendAsync<global::Soenneker.Loops.OpenApiClient.Models.CreateUploadResponse>(requestInfo, global::Soenneker.Loops.OpenApiClient.Models.CreateUploadResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Request a pre-signed URL to upload an image asset. Upload the file with an HTTP `PUT` to the returned `presignedUrl` (sending the same `Content-Type` and `Content-Length`), then call `/uploads/{emailAssetId}/complete` to finalize the asset.
+        /// Request a pre-signed URL to upload an image asset. Upload the file with an HTTP `PUT` to the returned `presignedUrl` (sending the same `Content-Type` and `Content-Length`), then call `/uploads/{emailAssetId}/complete` to finalize the asset. Each file can be at most **4 MB** (4,000,000 bytes). A larger file is rejected on this request with a `413` status code. Each team can complete **50 uploads** in a rolling 24-hour window. This quota is shared across the API, CLI, and the Loops editor. Only completed uploads count.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
