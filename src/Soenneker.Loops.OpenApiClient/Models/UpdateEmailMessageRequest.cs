@@ -152,7 +152,7 @@ namespace Soenneker.Loops.OpenApiClient.Models
         public string LanguageCode { get => _explicitNullValueLanguageCode; set { _explicitNullValueLanguageCode = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("languageCode"); else _explicitNullProperties?.Remove("languageCode"); } }
         private string _explicitNullValueLanguageCode = default!;
 #endif
-        /// <summary>The email body serialized as LMX. Styles must be embedded in the LMX `&lt;Style /&gt;` tag.</summary>
+        /// <summary>The email body serialized as [LMX](https://loops.so/docs/creating-emails/lmx). Styles must be embedded in the LMX [`&lt;Style /&gt;`](https://loops.so/docs/creating-emails/lmx#document-styles) tag.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Lmx { get => _explicitNullValueLmx; set { _explicitNullValueLmx = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lmx"); else _explicitNullProperties?.Remove("lmx"); } }

@@ -35,7 +35,7 @@ namespace Soenneker.Loops.OpenApiClient.Models
         public string ExpectedRevisionId { get => _explicitNullValueExpectedRevisionId; set { _explicitNullValueExpectedRevisionId = value; AdditionalData?.Remove("expectedRevisionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expectedRevisionId"); else _explicitNullProperties?.Remove("expectedRevisionId"); } }
         private string _explicitNullValueExpectedRevisionId = default!;
 #endif
-        /// <summary>The new draft content as LMX. Footer LMX can use `{system.company_name}`, `{system.company_address}`, `{system.mailing_list_name}`, `{system.unsubscribe_link}` and `{contact.email}`. It cannot use `&lt;Style /&gt;`, components, other contact properties, event properties or data variables.</summary>
+        /// <summary>The new draft content as [LMX](https://loops.so/docs/creating-emails/lmx). Footer LMX can use `{system.company_name}`, `{system.company_address}`, `{system.mailing_list_name}`, `{system.unsubscribe_link}` and `{contact.email}`. It cannot use `&lt;Style /&gt;`, components, other contact properties, event properties or data variables.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Lmx { get => _explicitNullValueLmx; set { _explicitNullValueLmx = value; AdditionalData?.Remove("lmx"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lmx"); else _explicitNullProperties?.Remove("lmx"); } }

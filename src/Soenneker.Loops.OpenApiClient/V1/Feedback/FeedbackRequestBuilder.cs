@@ -34,7 +34,7 @@ namespace Soenneker.Loops.OpenApiClient.V1.Feedback
         {
         }
         /// <summary>
-        /// Send feedback to the Loops team. Use this to report a missing capability or feature request, a bug, or something confusing in the API. A team can send 20 reports in a rolling 24 hour window.
+        /// Send feedback to the Loops team. Use this to report a missing capability or feature request, a bug, or something confusing in the API. A team can send 20 reports in a rolling 24 hour window. Requests made with an OAuth token can ask to be emailed when the request ships with `notifyWhenAvailable`; requests made with an API key ignore `notifyWhenAvailable`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Loops.OpenApiClient.Models.SendFeedbackResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -63,7 +63,7 @@ namespace Soenneker.Loops.OpenApiClient.V1.Feedback
             return await RequestAdapter.SendAsync<global::Soenneker.Loops.OpenApiClient.Models.SendFeedbackResponse>(requestInfo, global::Soenneker.Loops.OpenApiClient.Models.SendFeedbackResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Send feedback to the Loops team. Use this to report a missing capability or feature request, a bug, or something confusing in the API. A team can send 20 reports in a rolling 24 hour window.
+        /// Send feedback to the Loops team. Use this to report a missing capability or feature request, a bug, or something confusing in the API. A team can send 20 reports in a rolling 24 hour window. Requests made with an OAuth token can ask to be emailed when the request ships with `notifyWhenAvailable`; requests made with an API key ignore `notifyWhenAvailable`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Loops.OpenApiClient.Models
 {
     /// <summary>
-    /// Flat map of style attributes, matching the attribute names accepted by the LMX `&lt;Style /&gt;` tag.
+    /// Flat map of style attributes, matching the attribute names accepted by the LMX [`&lt;Style /&gt;`](https://loops.so/docs/creating-emails/lmx#document-styles) tag.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ThemeStyles : IAdditionalDataHolder, IParsable

@@ -35,7 +35,7 @@ namespace Soenneker.Loops.OpenApiClient.Models
         public string Details { get => _explicitNullValueDetails; set { _explicitNullValueDetails = value; AdditionalData?.Remove("details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("details"); else _explicitNullProperties?.Remove("details"); } }
         private string _explicitNullValueDetails = default!;
 #endif
-        /// <summary>Set to `true` to ask Loops to email the user when the request ships. Only set this after the user agrees. Default is `false`.</summary>
+        /// <summary>Set to `true` to ask Loops to email the user when the request ships. Only supported for requests made with an OAuth token. Ignored when the request uses an API key. Default is `false`.</summary>
         public bool? NotifyWhenAvailable { get => _explicitNullValueNotifyWhenAvailable; set { _explicitNullValueNotifyWhenAvailable = value; AdditionalData?.Remove("notifyWhenAvailable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notifyWhenAvailable"); else _explicitNullProperties?.Remove("notifyWhenAvailable"); } }
         private bool? _explicitNullValueNotifyWhenAvailable = default!;
         /// <summary>
