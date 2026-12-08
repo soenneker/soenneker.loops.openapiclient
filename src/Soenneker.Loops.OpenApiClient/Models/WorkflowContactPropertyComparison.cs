@@ -29,15 +29,15 @@ namespace Soenneker.Loops.OpenApiClient.Models
         /// <summary>The comparison operator. It must be valid for the selected contact property&apos;s type and for the `is` or `was` side of the comparison. Number and boolean properties allow `empty` on `was`, but not on `is`.</summary>
         public global::Soenneker.Loops.OpenApiClient.Models.WorkflowContactPropertyComparisonOperator? Operator { get => _explicitNullValueOperator; set { _explicitNullValueOperator = value; AdditionalData?.Remove("operator"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("operator"); else _explicitNullProperties?.Remove("operator"); } }
         private global::Soenneker.Loops.OpenApiClient.Models.WorkflowContactPropertyComparisonOperator? _explicitNullValueOperator = default!;
-        /// <summary>The value property</summary>
+        /// <summary>When submitting trigger settings, the API checks both comparisons. String comparisons accept text, including an empty string. Numeric comparisons require a number or decimal text such as &quot;2&quot;. Whole numbers must be within JavaScript’s safe integer range. Date comparisons accept a date (`YYYY-MM-DD`) or an ISO timestamp with a time zone. For `after` or `before`, you can send `2026-10-28`. The API returns the saved value as a string containing `{&quot;date&quot;:&quot;2026-10-28T00:00:00.000Z&quot;}`. For `between`, send a JSON string such as `{&quot;date&quot;:&quot;2026-10-28&quot;,&quot;endDate&quot;:&quot;2026-10-30&quot;}`. The API returns a string with both dates in UTC, such as `{&quot;date&quot;:&quot;2026-10-28T00:00:00.000Z&quot;,&quot;endDate&quot;:&quot;2026-10-30T00:00:00.000Z&quot;}`. You can send the returned string back when updating the trigger. Operators such as `any`, `empty`, `true`, and `false` save an empty string for this field. Settings returned by the API may contain earlier formats.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Loops.OpenApiClient.Models.ContactFieldsAdditionalProperties? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
-        private global::Soenneker.Loops.OpenApiClient.Models.ContactFieldsAdditionalProperties? _explicitNullValueValue = default!;
+        public global::Soenneker.Loops.OpenApiClient.Models.WorkflowContactPropertyComparisonValue? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
+        private global::Soenneker.Loops.OpenApiClient.Models.WorkflowContactPropertyComparisonValue? _explicitNullValueValue = default!;
 #nullable restore
 #else
-        public global::Soenneker.Loops.OpenApiClient.Models.ContactFieldsAdditionalProperties Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
-        private global::Soenneker.Loops.OpenApiClient.Models.ContactFieldsAdditionalProperties _explicitNullValueValue = default!;
+        public global::Soenneker.Loops.OpenApiClient.Models.WorkflowContactPropertyComparisonValue Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
+        private global::Soenneker.Loops.OpenApiClient.Models.WorkflowContactPropertyComparisonValue _explicitNullValueValue = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Loops.OpenApiClient.Models.WorkflowContactPropertyComparison"/> and sets the default values.
@@ -65,7 +65,7 @@ namespace Soenneker.Loops.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "operator", n => { var parsed = n.GetEnumValue<global::Soenneker.Loops.OpenApiClient.Models.WorkflowContactPropertyComparisonOperator>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOperator = default; _explicitNullProperties?.Remove("operator"); AdditionalData["operator"] = unknown; } else { Operator = parsed; AdditionalData.Remove("operator"); } } },
-                { "value", n => { Value = n.GetObjectValue<global::Soenneker.Loops.OpenApiClient.Models.ContactFieldsAdditionalProperties>(global::Soenneker.Loops.OpenApiClient.Models.ContactFieldsAdditionalProperties.CreateFromDiscriminatorValue); } },
+                { "value", n => { Value = n.GetObjectValue<global::Soenneker.Loops.OpenApiClient.Models.WorkflowContactPropertyComparisonValue>(global::Soenneker.Loops.OpenApiClient.Models.WorkflowContactPropertyComparisonValue.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -76,7 +76,7 @@ namespace Soenneker.Loops.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Loops.OpenApiClient.Models.WorkflowContactPropertyComparisonOperator>("operator", Operator);
-            writer.WriteObjectValue<global::Soenneker.Loops.OpenApiClient.Models.ContactFieldsAdditionalProperties>("value", Value);
+            writer.WriteObjectValue<global::Soenneker.Loops.OpenApiClient.Models.WorkflowContactPropertyComparisonValue>("value", Value);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

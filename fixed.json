@@ -3,7 +3,7 @@
   "info": {
     "title": "Loops OpenAPI Spec",
     "description": "This is the OpenAPI Spec for the [Loops API](https://loops.so/docs/api).",
-    "version": "1.25.3"
+    "version": "1.25.4"
   },
   "servers": [
     {
@@ -10142,7 +10142,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Updates a contact-property trigger, or changes an existing trigger node to a contact-property trigger."
+        "description": "Updates a contact-property trigger, or changes an existing trigger node to a contact-property trigger. Omit \u0060contactPropertyQuery\u0060 when changing the node type to create a blank draft. When you supply a query, include an existing contact property key and valid \u0060is\u0060 and \u0060was\u0060 comparisons."
       },
       "WorkflowAddToListTriggerPayload": {
         "title": "Add-to-list trigger",
@@ -11745,7 +11745,7 @@
         "type": "object",
         "properties": {
           "value": {
-            "$ref": "#/components/schemas/ContactFieldsAdditionalProperties"
+            "$ref": "#/components/schemas/WorkflowContactPropertyComparisonValue"
           },
           "operator": {
             "$ref": "#/components/schemas/WorkflowContactPropertyComparisonOperator"
@@ -13404,6 +13404,23 @@
             "type": "null"
           }
         ]
+      },
+      "WorkflowContactPropertyComparisonValue": {
+        "oneOf": [
+          {
+            "title": "String",
+            "type": "string"
+          },
+          {
+            "title": "Number",
+            "type": "number"
+          },
+          {
+            "title": "Boolean",
+            "type": "boolean"
+          }
+        ],
+        "description": "When submitting trigger settings, the API checks both comparisons. String comparisons accept text, including an empty string. Numeric comparisons require a number or decimal text such as \u00222\u0022. Whole numbers must be within JavaScript\u2019s safe integer range. Date comparisons accept a date (\u0060YYYY-MM-DD\u0060) or an ISO timestamp with a time zone. For \u0060after\u0060 or \u0060before\u0060, you can send \u00602026-10-28\u0060. The API returns the saved value as a string containing \u0060{\u0022date\u0022:\u00222026-10-28T00:00:00.000Z\u0022}\u0060. For \u0060between\u0060, send a JSON string such as \u0060{\u0022date\u0022:\u00222026-10-28\u0022,\u0022endDate\u0022:\u00222026-10-30\u0022}\u0060. The API returns a string with both dates in UTC, such as \u0060{\u0022date\u0022:\u00222026-10-28T00:00:00.000Z\u0022,\u0022endDate\u0022:\u00222026-10-30T00:00:00.000Z\u0022}\u0060. You can send the returned string back when updating the trigger. Operators such as \u0060any\u0060, \u0060empty\u0060, \u0060true\u0060, and \u0060false\u0060 save an empty string for this field. Settings returned by the API may contain earlier formats."
       },
       "PropertyConditionValueDateRange": {
         "title": "Date range",
@@ -21971,22 +21988,6 @@
         {
           "title": "Null",
           "type": "null"
-        }
-      ]
-    },
-    "WorkflowContactPropertyComparisonValue": {
-      "oneOf": [
-        {
-          "title": "String",
-          "type": "string"
-        },
-        {
-          "title": "Number",
-          "type": "number"
-        },
-        {
-          "title": "Boolean",
-          "type": "boolean"
         }
       ]
     },

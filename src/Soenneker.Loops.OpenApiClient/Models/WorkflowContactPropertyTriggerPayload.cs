@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Loops.OpenApiClient.Models
 {
     /// <summary>
-    /// Updates a contact-property trigger, or changes an existing trigger node to a contact-property trigger.
+    /// Updates a contact-property trigger, or changes an existing trigger node to a contact-property trigger. Omit `contactPropertyQuery` when changing the node type to create a blank draft. When you supply a query, include an existing contact property key and valid `is` and `was` comparisons.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WorkflowContactPropertyTriggerPayload : IParsable

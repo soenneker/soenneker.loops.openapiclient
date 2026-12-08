@@ -11,7 +11,7 @@ namespace Soenneker.Loops.OpenApiClient.Models
     /// Composed type wrapper for classes <see cref="bool"/>, <see cref="double"/>, <see cref="string"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class ContactFieldsAdditionalProperties : IComposedTypeWrapper, IParsable
+    public partial class WorkflowContactPropertyComparisonValue : IComposedTypeWrapper, IParsable
     , global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder {
         // Preserve ambiguous union payloads without inventing a discriminator.
         /// <summary>The complete payload when no unique typed union branch can be selected.</summary>
@@ -33,13 +33,13 @@ namespace Soenneker.Loops.OpenApiClient.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Loops.OpenApiClient.Models.ContactFieldsAdditionalProperties"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Loops.OpenApiClient.Models.WorkflowContactPropertyComparisonValue"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.Loops.OpenApiClient.Models.ContactFieldsAdditionalProperties CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.Loops.OpenApiClient.Models.WorkflowContactPropertyComparisonValue CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-            var result = new global::Soenneker.Loops.OpenApiClient.Models.ContactFieldsAdditionalProperties();
+            var result = new global::Soenneker.Loops.OpenApiClient.Models.WorkflowContactPropertyComparisonValue();
             if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedBoolean && parseNode.GetBoolValue() is bool booleanValue)
             {
                 result.Boolean = booleanValue;

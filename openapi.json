@@ -3,7 +3,7 @@
   "info": {
     "title": "Loops OpenAPI Spec",
     "description": "This is the OpenAPI Spec for the [Loops API](https://loops.so/docs/api).",
-    "version": "1.25.3"
+    "version": "1.25.4"
   },
   "servers": [
     {
@@ -10755,7 +10755,7 @@
       "WorkflowContactPropertyTriggerPayload": {
         "title": "Contact property trigger",
         "type": "object",
-        "description": "Updates a contact-property trigger, or changes an existing trigger node to a contact-property trigger.",
+        "description": "Updates a contact-property trigger, or changes an existing trigger node to a contact-property trigger. Omit `contactPropertyQuery` when changing the node type to create a blank draft. When you supply a query, include an existing contact property key and valid `is` and `was` comparisons.",
         "minProperties": 1,
         "properties": {
           "typeName": {
@@ -12374,6 +12374,7 @@
         "description": "For Contact Updated triggers, the API validates `operator` against the selected contact property's type and the side of the comparison. The `was` comparison can use any operator supported by the selected property type. The `is` comparison uses the same operators, except number and boolean properties cannot use `empty`. String properties support `any`, `equal`, `not_equal`, `contains`, `not_contains`, `empty`, and `not_empty`. Number properties support `any`, `greater_than`, `less_than`, `numeric_equal`, `numeric_not_equal`, `empty`, and `not_empty`. Boolean properties support `any`, `true`, `false`, `empty`, and `not_empty`. Date properties support `any`, `empty`, `not_empty`, `after`, `before`, and `between`.",
         "properties": {
           "value": {
+            "description": "When submitting trigger settings, the API checks both comparisons. String comparisons accept text, including an empty string. Numeric comparisons require a number or decimal text such as \"2\". Whole numbers must be within JavaScript\u2019s safe integer range. Date comparisons accept a date (`YYYY-MM-DD`) or an ISO timestamp with a time zone. For `after` or `before`, you can send `2026-10-28`. The API returns the saved value as a string containing `{\"date\":\"2026-10-28T00:00:00.000Z\"}`. For `between`, send a JSON string such as `{\"date\":\"2026-10-28\",\"endDate\":\"2026-10-30\"}`. The API returns a string with both dates in UTC, such as `{\"date\":\"2026-10-28T00:00:00.000Z\",\"endDate\":\"2026-10-30T00:00:00.000Z\"}`. You can send the returned string back when updating the trigger. Operators such as `any`, `empty`, `true`, and `false` save an empty string for this field. Settings returned by the API may contain earlier formats.",
             "oneOf": [
               {
                 "title": "String",
