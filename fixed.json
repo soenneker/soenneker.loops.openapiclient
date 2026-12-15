@@ -3,7 +3,7 @@
   "info": {
     "title": "Loops OpenAPI Spec",
     "description": "This is the OpenAPI Spec for the [Loops API](https://loops.so/docs/api).",
-    "version": "1.25.4"
+    "version": "1.25.5"
   },
   "servers": [
     {
@@ -31,11 +31,11 @@
             }
           },
           "401": {
-            "description": "Invalid API key",
+            "description": "Invalid or expired API key",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TestApiKey401Response"
+                  "$ref": "#/components/schemas/TestApiKey401ResponseError"
                 }
               }
             }
@@ -13609,30 +13609,6 @@
           }
         }
       },
-      "TestApiKey401Response": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "examples": [
-              false
-            ],
-            "type": "boolean"
-          },
-          "message": {
-            "examples": [
-              "Invalid API key"
-            ],
-            "type": "string"
-          },
-          "error": {
-            "examples": [
-              "Invalid API key"
-            ],
-            "type": "string",
-            "deprecated": true
-          }
-        }
-      },
       "ListDedicatedSendingIps200ResponseSchema": {
         "type": "array",
         "items": {
@@ -16143,6 +16119,33 @@
         "required": [
           "workflowRevisionId"
         ]
+      },
+      "TestApiKey401ResponseError": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "examples": [
+              false
+            ],
+            "type": "boolean"
+          },
+          "message": {
+            "examples": [
+              "Invalid API key"
+            ],
+            "type": "string"
+          },
+          "error": {
+            "examples": [
+              "Invalid API key"
+            ],
+            "type": "string",
+            "deprecated": true
+          }
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/TestApiKey401Response"
+        }
       },
       "SendTransactionalEmail400ResponseError": {
         "type": "object",
@@ -19012,6 +19015,7 @@
     "securitySchemes": {
       "apiKey": {
         "type": "http",
+        "description": "A Loops API key. A request with an expired key returns a \u0060401\u0060 with the message \u0060This API key has expired.\u0060",
         "scheme": "bearer"
       }
     }
@@ -20092,6 +20096,42 @@
     }
   },
   "x-client-unused-schemas": {
+    "ExpiredApiKeyResponse": {
+      "examples": [
+        {
+          "success": false,
+          "message": "This API key has expired.",
+          "error": "This API key has expired."
+        }
+      ],
+      "required": [
+        "success",
+        "message"
+      ],
+      "type": "object",
+      "properties": {
+        "success": {
+          "examples": [
+            false
+          ],
+          "type": "boolean"
+        },
+        "message": {
+          "examples": [
+            "This API key has expired."
+          ],
+          "type": "string"
+        },
+        "error": {
+          "examples": [
+            "This API key has expired."
+          ],
+          "type": "string",
+          "deprecated": true
+        }
+      },
+      "description": "The body of the \u0060401\u0060 for a request with an expired API key."
+    },
     "TransactionalSendFailureResponse": {
       "examples": [
         {
@@ -22471,6 +22511,16 @@
       },
       "description": "An object of mailing list IDs and boolean subscription statuses."
     },
+    "TestApiKey401Response": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/TestApiKey401ResponseOneOf1"
+        },
+        {
+          "$ref": "#/components/schemas/ExpiredApiKeyResponse"
+        }
+      ]
+    },
     "ListDedicatedSendingIps200Response": {
       "type": "array",
       "items": {
@@ -22527,6 +22577,30 @@
     "ExamplePayload": {
       "type": "object",
       "description": "Placeholder schema for path example refs"
+    },
+    "TestApiKey401ResponseOneOf1": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "examples": [
+            false
+          ],
+          "type": "boolean"
+        },
+        "message": {
+          "examples": [
+            "Invalid API key"
+          ],
+          "type": "string"
+        },
+        "error": {
+          "examples": [
+            "Invalid API key"
+          ],
+          "type": "string",
+          "deprecated": true
+        }
+      }
     },
     "ContactUnsubscribedEventName": {
       "enum": [

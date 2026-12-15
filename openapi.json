@@ -3,7 +3,7 @@
   "info": {
     "title": "Loops OpenAPI Spec",
     "description": "This is the OpenAPI Spec for the [Loops API](https://loops.so/docs/api).",
-    "version": "1.25.4"
+    "version": "1.25.5"
   },
   "servers": [
     {
@@ -133,26 +133,33 @@
             }
           },
           "401": {
-            "description": "Invalid API key",
+            "description": "Invalid or expired API key",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "examples": [false]
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "examples": [false]
+                        },
+                        "message": {
+                          "type": "string",
+                          "examples": ["Invalid API key"]
+                        },
+                        "error": {
+                          "type": "string",
+                          "deprecated": true,
+                          "examples": ["Invalid API key"]
+                        }
+                      }
                     },
-                    "message": {
-                      "type": "string",
-                      "examples": ["Invalid API key"]
-                    },
-                    "error": {
-                      "type": "string",
-                      "deprecated": true,
-                      "examples": ["Invalid API key"]
+                    {
+                      "$ref": "#/components/schemas/ExpiredApiKeyResponse"
                     }
-                  }
+                  ]
                 }
               }
             }
@@ -7264,6 +7271,33 @@
           }
         ]
       },
+      "ExpiredApiKeyResponse": {
+        "type": "object",
+        "description": "The body of the `401` for a request with an expired API key.",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "examples": [false]
+          },
+          "message": {
+            "type": "string",
+            "examples": ["This API key has expired."]
+          },
+          "error": {
+            "type": "string",
+            "deprecated": true,
+            "examples": ["This API key has expired."]
+          }
+        },
+        "required": ["success", "message"],
+        "examples": [
+          {
+            "success": false,
+            "message": "This API key has expired.",
+            "error": "This API key has expired."
+          }
+        ]
+      },
       "ContactFailureResponse": {
         "type": "object",
         "properties": {
@@ -13785,7 +13819,8 @@
     "securitySchemes": {
       "apiKey": {
         "type": "http",
-        "scheme": "bearer"
+        "scheme": "bearer",
+        "description": "A Loops API key. A request with an expired key returns a `401` with the message `This API key has expired.`"
       }
     },
     "parameters": {

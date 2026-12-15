@@ -39,7 +39,7 @@ namespace Soenneker.Loops.OpenApiClient.V1.ApiKey
         /// <returns>A <see cref="global::Soenneker.Loops.OpenApiClient.Models.TestApiKey200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.Loops.OpenApiClient.Models.TestApiKey401Response">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Loops.OpenApiClient.Models.TestApiKey401ResponseError">When receiving a 401 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Loops.OpenApiClient.Models.TestApiKey200Response?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -52,7 +52,7 @@ namespace Soenneker.Loops.OpenApiClient.V1.ApiKey
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "401", global::Soenneker.Loops.OpenApiClient.Models.TestApiKey401Response.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Loops.OpenApiClient.Models.TestApiKey401ResponseError.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
