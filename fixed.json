@@ -3,7 +3,7 @@
   "info": {
     "title": "Loops OpenAPI Spec",
     "description": "This is the OpenAPI Spec for the [Loops API](https://loops.so/docs/api).",
-    "version": "1.27.0"
+    "version": "1.28.0"
   },
   "servers": [
     {
@@ -541,6 +541,68 @@
             "description": "Update a draft campaign\u0027s name, group, audience (mailing list, segment, or filter), or scheduling."
           },
           "content": "\u003CInfo\u003EAt least one field must be provided. Draft campaigns support every field below. Once a campaign has been sent, only \u0060name\u0060 and \u0060campaignGroupId\u0060 can be updated.\u003C/Info\u003E"
+        }
+      },
+      "delete": {
+        "tags": [
+          "Campaigns"
+        ],
+        "summary": "Delete a campaign",
+        "description": "Delete a campaign and its email message. You can delete a campaign in any status. You cannot delete a campaign while workflows, segments or unsent campaigns (draft, scheduled or sending) filter by it.",
+        "operationId": "DeleteCampaign",
+        "responses": {
+          "204": {
+            "description": "Campaign deleted. No response body."
+          },
+          "400": {
+            "description": "Invalid \u0060campaignId\u0060.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignFailureResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key or content API not enabled for this team."
+          },
+          "404": {
+            "description": "Campaign not found. Deleted campaigns are returned as not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignFailureResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Wrong HTTP request method."
+          },
+          "409": {
+            "description": "Workflows, segments or unsent campaigns (draft, scheduled or sending) filter by the campaign.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignDeleteFailureResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/delete-campaign",
+          "metadata": {
+            "sidebarTitle": "Delete campaign",
+            "description": "Delete a campaign and its email message."
+          },
+          "content": "You cannot delete a campaign while workflows, segments or unsent campaigns (draft, scheduled or sending) filter by it. The error response lists them in \u0060details\u0060, so you can remove those filters first.\n\n\u003CWarning\u003EIf the campaign is scheduled, deleting it cancels the send. If it is sending, deleting it stops the rest of the send. Contacts in a batch that is already going out still get the email.\u003C/Warning\u003E\n\n\u003CInfo\u003EYou can restore a deleted campaign from Settings \u003E Recently deleted for 30 days. A scheduled campaign comes back as a draft, so you must schedule it again. A sending or sent campaign comes back as \u0022sent\u0022.\u003C/Info\u003E"
         }
       },
       "parameters": [
@@ -2400,6 +2462,85 @@
         "x-mint": {
           "href": "/api-reference/list-event-patterns"
         }
+      },
+      "post": {
+        "tags": [
+          "Event patterns"
+        ],
+        "summary": "Create an event pattern",
+        "description": "Create a custom event pattern with its event properties. Workflow event triggers can then use the event, and emails can use its properties. Event names are unique per team and case-sensitive.",
+        "operationId": "CreateEventPattern",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEventPatternRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Event pattern created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPattern"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body, event name or event properties.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPatternFailureResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key."
+          },
+          "405": {
+            "description": "Wrong HTTP request method."
+          },
+          "409": {
+            "description": "The event name is already in use.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPatternFailureResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Event pattern created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPattern"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/create-event-pattern",
+          "metadata": {
+            "sidebarTitle": "Create event pattern",
+            "description": "Create a custom event pattern."
+          }
+        }
       }
     },
     "/v1/event-patterns/by-name/{eventName}": {
@@ -2535,6 +2676,188 @@
           "name": "eventPatternId",
           "in": "path",
           "description": "The ID of the event pattern.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "/v1/event-patterns/{eventPatternId}/properties": {
+      "post": {
+        "tags": [
+          "Event patterns"
+        ],
+        "summary": "Add an event property",
+        "description": "Add one event property to a custom event pattern. Event patterns from incoming webhooks cannot have event properties.",
+        "operationId": "AddEventProperty",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventPropertyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful. The response is the updated event pattern.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPattern"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid \u0060eventPatternId\u0060 or request body.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPatternFailureResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key."
+          },
+          "404": {
+            "description": "Event pattern not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPatternFailureResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Wrong HTTP request method."
+          },
+          "409": {
+            "description": "The event pattern already has an event property with this name, the event pattern is from an incoming webhook, or another request changed its event properties at the same time.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPatternFailureResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/add-event-property",
+          "metadata": {
+            "sidebarTitle": "Add event property",
+            "description": "Add an event property to a custom event pattern."
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "eventPatternId",
+          "in": "path",
+          "description": "The ID of the event pattern.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "/v1/event-patterns/{eventPatternId}/properties/{name}": {
+      "delete": {
+        "tags": [
+          "Event patterns"
+        ],
+        "summary": "Delete an event property",
+        "description": "Delete one event property from a custom event pattern. You cannot delete an event property that is currently being used in a workflow email.",
+        "operationId": "DeleteEventProperty",
+        "responses": {
+          "200": {
+            "description": "Successful. The response is the updated event pattern.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPattern"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid \u0060eventPatternId\u0060 or \u0060name\u0060.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPatternFailureResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key."
+          },
+          "404": {
+            "description": "Event pattern or event property not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPatternFailureResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Wrong HTTP request method."
+          },
+          "409": {
+            "description": "An email in a workflow uses the event property, the event pattern is from an incoming webhook, or another request changed its event properties at the same time.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPatternFailureResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/delete-event-property",
+          "metadata": {
+            "sidebarTitle": "Delete event property",
+            "description": "Delete an event property from a custom event pattern."
+          },
+          "content": "\u003CInfo\u003EYou cannot delete an event property that is currently being used in a workflow email.\u003C/Info\u003E"
+        }
+      },
+      "parameters": [
+        {
+          "name": "eventPatternId",
+          "in": "path",
+          "description": "The ID of the event pattern.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "description": "The name of the event property. Names are case-sensitive. URL-encode the name if it contains special characters.",
           "required": true,
           "schema": {
             "type": "string"
@@ -9682,6 +10005,36 @@
           }
         }
       },
+      "CampaignDeleteFailureResponse": {
+        "examples": [
+          {
+            "message": "Other campaigns, workflows or segments filter by this campaign. Remove those filters before you delete it.",
+            "details": {
+              "campaigns": [
+                {
+                  "id": "clc4m6n8p0q2r4s6t8u0v2x4",
+                  "name": "Follow-up"
+                }
+              ],
+              "audienceSegments": [],
+              "workflows": []
+            }
+          }
+        ],
+        "required": [
+          "message",
+          "details"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "$ref": "#/components/schemas/CampaignDeleteFailureResponseDetails"
+          }
+        }
+      },
       "WorkflowSummary": {
         "examples": [
           {
@@ -11101,6 +11454,68 @@
             "type": "string"
           }
         }
+      },
+      "CreateEventPatternRequest": {
+        "examples": [
+          {
+            "eventName": "planUpgraded",
+            "eventProperties": [
+              {
+                "name": "plan",
+                "type": "string"
+              },
+              {
+                "name": "seats",
+                "type": "number"
+              }
+            ]
+          }
+        ],
+        "required": [
+          "eventName"
+        ],
+        "type": "object",
+        "properties": {
+          "eventName": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "The name of the event. Event names are case-sensitive, unique per team, and cannot contain \u0060:\u0060. Leading and trailing spaces are removed."
+          },
+          "eventProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventPropertyRequest"
+            },
+            "description": "The properties of the event. Property names must be unique. Default is an empty list."
+          }
+        },
+        "additionalProperties": false
+      },
+      "EventPropertyRequest": {
+        "examples": [
+          {
+            "name": "plan",
+            "type": "string"
+          }
+        ],
+        "required": [
+          "name",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "The name of the event property. Names are case-sensitive and cannot contain \u0060{\u0060, \u0060}\u0060 or \u0060:\u0060. Leading and trailing spaces are removed."
+          },
+          "type": {
+            "$ref": "#/components/schemas/EventPropertyRequestType"
+          }
+        },
+        "additionalProperties": false
       },
       "SimplifiedWorkflowNode": {
         "x-client-original-discriminator": {
@@ -13599,6 +14014,38 @@
         "additionalProperties": false,
         "description": "A tree of audience conditions combined with \u0060match\u0060."
       },
+      "CampaignDeleteFailureResponseDetails": {
+        "required": [
+          "campaigns",
+          "audienceSegments",
+          "workflows"
+        ],
+        "type": "object",
+        "properties": {
+          "campaigns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CampaignDeleteFailureResponseDetailsCampaignsItem"
+            },
+            "description": "Unsent campaigns (draft, scheduled or sending) whose audience filter uses the campaign."
+          },
+          "audienceSegments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CampaignDeleteFailureResponseDetailsAudienceSegmentsItem"
+            },
+            "description": "Segments whose filter uses the campaign."
+          },
+          "workflows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CampaignDeleteFailureResponseDetailsWorkflowsItem"
+            },
+            "description": "Workflows with an audience filter that uses the campaign."
+          }
+        },
+        "description": "What filters by the campaign."
+      },
       "ListEventPatternsResponsePagination": {
         "type": "object",
         "properties": {
@@ -13664,6 +14111,51 @@
             "type": "string",
             "description": "Machine-readable identifier when the rule refers to a property or variable, when applicable.",
             "example": "firstName"
+          }
+        }
+      },
+      "CampaignDeleteFailureResponseDetailsCampaignsItem": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "CampaignDeleteFailureResponseDetailsAudienceSegmentsItem": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "CampaignDeleteFailureResponseDetailsWorkflowsItem": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
           }
         }
       },
@@ -14922,81 +15414,123 @@
         }
       },
       "EventPatternSummaryIncomingWebhookPlatform": {
-        "enum": [
-          "clerk",
-          "polar",
-          "stripe",
-          "supabase",
-          "null"
-        ],
-        "type": [
-          "null",
-          "string"
-        ],
         "description": "The platform that sent this event pattern, if the event pattern is from an incoming webhook. Will be \u0060null\u0060 for custom events.",
-        "x-ms-enum": {
-          "name": "EventPatternSummaryIncomingWebhookPlatform",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "clerk",
-              "name": "Clerk"
-            },
-            {
-              "value": "polar",
-              "name": "Polar"
-            },
-            {
-              "value": "stripe",
-              "name": "Stripe"
-            },
-            {
-              "value": "supabase",
-              "name": "Supabase"
-            },
-            {
-              "value": "null",
-              "name": "NullValue"
+        "anyOf": [
+          {
+            "enum": [
+              "clerk",
+              "polar",
+              "stripe",
+              "supabase",
+              "workos"
+            ],
+            "type": "string",
+            "description": "The platform that sent this event pattern, if the event pattern is from an incoming webhook. Will be \u0060null\u0060 for custom events.",
+            "x-ms-enum": {
+              "name": "EventPatternSummaryIncomingWebhookPlatform",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "clerk",
+                  "name": "Clerk"
+                },
+                {
+                  "value": "polar",
+                  "name": "Polar"
+                },
+                {
+                  "value": "stripe",
+                  "name": "Stripe"
+                },
+                {
+                  "value": "supabase",
+                  "name": "Supabase"
+                },
+                {
+                  "value": "workos",
+                  "name": "Workos"
+                }
+              ]
             }
-          ]
-        }
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "EventPatternIncomingWebhookPlatform": {
-        "enum": [
-          "clerk",
-          "polar",
-          "stripe",
-          "supabase",
-          "null"
-        ],
-        "type": [
-          "null",
-          "string"
-        ],
         "description": "The platform that sent this event pattern, if the event pattern is from an incoming webhook. Will be \u0060null\u0060 for custom events.",
+        "anyOf": [
+          {
+            "enum": [
+              "clerk",
+              "polar",
+              "stripe",
+              "supabase",
+              "workos"
+            ],
+            "type": "string",
+            "description": "The platform that sent this event pattern, if the event pattern is from an incoming webhook. Will be \u0060null\u0060 for custom events.",
+            "x-ms-enum": {
+              "name": "EventPatternIncomingWebhookPlatform",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "clerk",
+                  "name": "Clerk"
+                },
+                {
+                  "value": "polar",
+                  "name": "Polar"
+                },
+                {
+                  "value": "stripe",
+                  "name": "Stripe"
+                },
+                {
+                  "value": "supabase",
+                  "name": "Supabase"
+                },
+                {
+                  "value": "workos",
+                  "name": "Workos"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "EventPropertyRequestType": {
+        "enum": [
+          "string",
+          "number",
+          "boolean",
+          "date"
+        ],
+        "type": "string",
+        "description": "The type of the event property value.",
         "x-ms-enum": {
-          "name": "EventPatternIncomingWebhookPlatform",
+          "name": "EventPropertyRequestType",
           "modelAsString": false,
           "values": [
             {
-              "value": "clerk",
-              "name": "Clerk"
+              "value": "string",
+              "name": "StringValue"
             },
             {
-              "value": "polar",
-              "name": "Polar"
+              "value": "number",
+              "name": "Number"
             },
             {
-              "value": "stripe",
-              "name": "Stripe"
+              "value": "boolean",
+              "name": "Boolean"
             },
             {
-              "value": "supabase",
-              "name": "Supabase"
-            },
-            {
-              "value": "null",
-              "name": "NullValue"
+              "value": "date",
+              "name": "Date"
             }
           ]
         }

@@ -60,8 +60,15 @@ namespace Soenneker.Loops.OpenApiClient.Models
         private string _explicitNullValueId = default!;
 #endif
         /// <summary>The platform that sent this event pattern, if the event pattern is from an incoming webhook. Will be `null` for custom events.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.Loops.OpenApiClient.Models.EventPatternIncomingWebhookPlatform? IncomingWebhookPlatform { get => _explicitNullValueIncomingWebhookPlatform; set { _explicitNullValueIncomingWebhookPlatform = value; AdditionalData?.Remove("incomingWebhookPlatform"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("incomingWebhookPlatform"); else _explicitNullProperties?.Remove("incomingWebhookPlatform"); } }
         private global::Soenneker.Loops.OpenApiClient.Models.EventPatternIncomingWebhookPlatform? _explicitNullValueIncomingWebhookPlatform = default!;
+#nullable restore
+#else
+        public global::Soenneker.Loops.OpenApiClient.Models.EventPatternIncomingWebhookPlatform IncomingWebhookPlatform { get => _explicitNullValueIncomingWebhookPlatform; set { _explicitNullValueIncomingWebhookPlatform = value; AdditionalData?.Remove("incomingWebhookPlatform"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("incomingWebhookPlatform"); else _explicitNullProperties?.Remove("incomingWebhookPlatform"); } }
+        private global::Soenneker.Loops.OpenApiClient.Models.EventPatternIncomingWebhookPlatform _explicitNullValueIncomingWebhookPlatform = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Loops.OpenApiClient.Models.EventPattern"/> and sets the default values.
         /// </summary>
@@ -90,7 +97,7 @@ namespace Soenneker.Loops.OpenApiClient.Models
                 { "eventName", n => { EventName = n.GetStringValue(); } },
                 { "eventProperties", n => { EventProperties = n.GetCollectionOfObjectValues<global::Soenneker.Loops.OpenApiClient.Models.WorkflowEventProperty>(global::Soenneker.Loops.OpenApiClient.Models.WorkflowEventProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "incomingWebhookPlatform", n => { var parsed = n.GetEnumValue<global::Soenneker.Loops.OpenApiClient.Models.EventPatternIncomingWebhookPlatform>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueIncomingWebhookPlatform = default; _explicitNullProperties?.Remove("incomingWebhookPlatform"); AdditionalData["incomingWebhookPlatform"] = unknown; } else { IncomingWebhookPlatform = parsed; AdditionalData.Remove("incomingWebhookPlatform"); } } },
+                { "incomingWebhookPlatform", n => { IncomingWebhookPlatform = n.GetObjectValue<global::Soenneker.Loops.OpenApiClient.Models.EventPatternIncomingWebhookPlatform>(global::Soenneker.Loops.OpenApiClient.Models.EventPatternIncomingWebhookPlatform.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -103,7 +110,7 @@ namespace Soenneker.Loops.OpenApiClient.Models
             writer.WriteStringValue("eventName", EventName);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Loops.OpenApiClient.Models.WorkflowEventProperty>("eventProperties", EventProperties);
             writer.WriteStringValue("id", Id);
-            writer.WriteEnumValue<global::Soenneker.Loops.OpenApiClient.Models.EventPatternIncomingWebhookPlatform>("incomingWebhookPlatform", IncomingWebhookPlatform);
+            writer.WriteObjectValue<global::Soenneker.Loops.OpenApiClient.Models.EventPatternIncomingWebhookPlatform>("incomingWebhookPlatform", IncomingWebhookPlatform);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -78,6 +78,35 @@ namespace Soenneker.Loops.OpenApiClient.V1.EventPatterns
             return await RequestAdapter.SendAsync<global::Soenneker.Loops.OpenApiClient.Models.ListEventPatternsResponse>(requestInfo, global::Soenneker.Loops.OpenApiClient.Models.ListEventPatternsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
+        /// Create a custom event pattern with its event properties. Workflow event triggers can then use the event, and emails can use its properties. Event names are unique per team and case-sensitive.
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.Loops.OpenApiClient.Models.EventPattern"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.Loops.OpenApiClient.Models.EventPatternFailureResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Loops.OpenApiClient.Models.EventPatternFailureResponse">When receiving a 409 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Soenneker.Loops.OpenApiClient.Models.EventPattern?> PostAsync(global::Soenneker.Loops.OpenApiClient.Models.CreateEventPatternRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Soenneker.Loops.OpenApiClient.Models.EventPattern> PostAsync(global::Soenneker.Loops.OpenApiClient.Models.CreateEventPatternRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Soenneker.Loops.OpenApiClient.Models.EventPatternFailureResponse.CreateFromDiscriminatorValue },
+                { "409", global::Soenneker.Loops.OpenApiClient.Models.EventPatternFailureResponse.CreateFromDiscriminatorValue },
+                { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+                { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Soenneker.Loops.OpenApiClient.Models.EventPattern>(requestInfo, global::Soenneker.Loops.OpenApiClient.Models.EventPattern.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// Retrieve a paginated list of event patterns available to workflow event trigger nodes.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
@@ -94,6 +123,28 @@ namespace Soenneker.Loops.OpenApiClient.V1.EventPatterns
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
+        }
+        /// <summary>
+        /// Create a custom event pattern with its event properties. Workflow event triggers can then use the event, and emails can use its properties. Event names are unique per team and case-sensitive.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Loops.OpenApiClient.Models.CreateEventPatternRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Loops.OpenApiClient.Models.CreateEventPatternRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>
