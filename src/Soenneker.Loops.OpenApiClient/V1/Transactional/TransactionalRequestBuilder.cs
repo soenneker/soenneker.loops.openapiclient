@@ -53,7 +53,7 @@ namespace Soenneker.Loops.OpenApiClient.V1.Transactional
             return await RequestAdapter.SendAsync<global::Soenneker.Loops.OpenApiClient.Models.ListTransactionalsResponse>(requestInfo, global::Soenneker.Loops.OpenApiClient.Models.ListTransactionalsResponse.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Send a transactional email to a contact.&lt;br&gt;Please [email us](mailto:help@loops.so) to enable attachments on your account before using them with the API.To set dynamic Subject, From, Reply to, CC, BCC email header fields, add data variables to those fields in the editor, then include data for each variable in the API request. Read our transactional email guide for more details.
+        /// Send a transactional email to a contact. Please [email us](mailto:help@loops.so) to enable attachments on your account before using them with the API.A successful response returns the queued email&apos;s `emailId`. This ID can be used to match `email.id` in webhook payloads. Success means the email was queued, not delivered.To set dynamic Subject, From, Reply to, CC, BCC email header fields, add data variables to those fields in the editor, then include data for each variable in the API request. Read our transactional email guide for more details.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Loops.OpenApiClient.Models.TransactionalSuccessResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -104,7 +104,7 @@ namespace Soenneker.Loops.OpenApiClient.V1.Transactional
             return requestInfo;
         }
         /// <summary>
-        /// Send a transactional email to a contact.&lt;br&gt;Please [email us](mailto:help@loops.so) to enable attachments on your account before using them with the API.To set dynamic Subject, From, Reply to, CC, BCC email header fields, add data variables to those fields in the editor, then include data for each variable in the API request. Read our transactional email guide for more details.
+        /// Send a transactional email to a contact. Please [email us](mailto:help@loops.so) to enable attachments on your account before using them with the API.A successful response returns the queued email&apos;s `emailId`. This ID can be used to match `email.id` in webhook payloads. Success means the email was queued, not delivered.To set dynamic Subject, From, Reply to, CC, BCC email header fields, add data variables to those fields in the editor, then include data for each variable in the API request. Read our transactional email guide for more details.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

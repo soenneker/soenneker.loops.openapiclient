@@ -3,7 +3,7 @@
   "info": {
     "title": "Loops OpenAPI Spec",
     "description": "This is the OpenAPI Spec for the [Loops API](https://loops.so/docs/api).",
-    "version": "1.25.5"
+    "version": "1.27.0"
   },
   "servers": [
     {
@@ -3599,14 +3599,14 @@
         "operationId": "sendTransactionalEmail",
         "tags": ["Transactional emails"],
         "summary": "Send a transactional email",
-        "description": "Send a transactional email to a contact.<br>Please [email us](mailto:help@loops.so) to enable attachments on your account before using them with the API.\n\nTo set dynamic Subject, From, Reply to, CC, BCC email header fields, add data variables to those fields in the editor, then include data for each variable in the API request. Read our transactional email guide for more details.",
+        "description": "Send a transactional email to a contact. Please [email us](mailto:help@loops.so) to enable attachments on your account before using them with the API.\n\nA successful response returns the queued email's `emailId`. This ID can be used to match `email.id` in webhook payloads. Success means the email was queued, not delivered.\n\nTo set dynamic Subject, From, Reply to, CC, BCC email header fields, add data variables to those fields in the editor, then include data for each variable in the API request. Read our transactional email guide for more details.",
         "x-mint": {
           "metadata": {
             "description": "Send a transactional email.",
             "sidebarTitle": "Send transactional"
           },
           "href": "/api-reference/send-transactional-email",
-          "content": "Send a transactional email, including optional data variables, to a single recipient.\n\nTo set dynamic Subject, From, Reply to, CC, BCC email header fields, add data variables to those fields in the editor, then include data for each variable in the API request. Read our [transactional email guide](/transactional) for more details.\n\nTo send a test preview of a transactional email, use the [Preview email message](/api-reference/preview-email-message) endpoint.\n\n<Note>Please [email us](mailto:help@loops.so) to enable attachments on your account before using them with the API.</Note>"
+          "content": "Send a transactional email, including optional data variables, to a single recipient.\n\nA successful response returns the queued email's `emailId`. You can use this ID to match `email.id` in webhook payloads. Success means the email was queued, not delivered.\n\nTo set dynamic Subject, From, Reply to, CC, BCC email header fields, add data variables to those fields in the editor, then include data for each variable in the API request. Read our [transactional email guide](/transactional) for more details.\n\nTo send a test preview of a transactional email, use the [Preview email message](/api-reference/preview-email-message) endpoint.\n\n<Note>Please [email us](mailto:help@loops.so) to enable attachments on your account before using them with the API.</Note>"
         },
         "requestBody": {
           "content": {
@@ -3631,7 +3631,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful send.",
+            "description": "Email queued successfully.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4011,6 +4011,71 @@
           },
           "405": {
             "description": "Wrong HTTP request method."
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteTransactionalEmail",
+        "tags": [
+          "Transactional emails"
+        ],
+        "summary": "Delete a transactional email",
+        "description": "Delete a transactional email and its email messages. You cannot delete a system email, such as the double opt-in email.",
+        "x-mint": {
+          "href": "/api-reference/delete-transactional-email",
+          "metadata": {
+            "sidebarTitle": "Delete transactional",
+            "description": "Delete a transactional email and its email messages."
+          },
+          "content": "You cannot delete a system email, such as the double opt-in email.\n\n<Info>You can restore a deleted transactional email from Settings > Recently deleted for 30 days. Until you restore it, sends to its ID fail, and the email message endpoints return 404 for its email messages.</Info>"
+        },
+        "responses": {
+          "204": {
+            "description": "Transactional email deleted. No response body."
+          },
+          "400": {
+            "description": "Invalid `transactionalId`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionalFailureResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key or content API not enabled for this team."
+          },
+          "404": {
+            "description": "Transactional email not found. Deleted transactional emails are returned as not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionalFailureResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Wrong HTTP request method."
+          },
+          "409": {
+            "description": "The transactional email is a system email.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionalFailureResponse"
+                },
+                "example": {
+                  "message": "System emails cannot be deleted."
+                }
+              }
+            }
           }
         },
         "security": [
@@ -7669,10 +7734,22 @@
         "properties": {
           "success": {
             "type": "boolean",
+            "description": "Whether the email was successfully queued.",
             "examples": [true]
+          },
+          "emailId": {
+            "type": "string",
+            "description": "ID of the queued email.",
+            "examples": ["cmxjabifo00060i0y8he7goyz"]
           }
         },
-        "required": ["success"]
+        "required": ["success", "emailId"],
+        "examples": [
+          {
+            "success": true,
+            "emailId": "cmxjabifo00060i0y8he7goyz"
+          }
+        ]
       },
       "TransactionalFailureResponse": {
         "type": "object",
