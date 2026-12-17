@@ -2,7 +2,7 @@
   "descriptionHash": "23BB12B74038DB45E1B76638F28A73E1939B9B05BF67142E54B4D0D87167F49DB250025B973CA6058E3B36AA451617EE342448FDAB17453BA5F19017B8069649",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "LoopsOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Loops.OpenApiClient",
