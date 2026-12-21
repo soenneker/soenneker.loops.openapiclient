@@ -15,6 +15,7 @@ using Soenneker.Loops.OpenApiClient.V1.Events;
 using Soenneker.Loops.OpenApiClient.V1.Feedback;
 using Soenneker.Loops.OpenApiClient.V1.Footers;
 using Soenneker.Loops.OpenApiClient.V1.Lists;
+using Soenneker.Loops.OpenApiClient.V1.MailingLists;
 using Soenneker.Loops.OpenApiClient.V1.Themes;
 using Soenneker.Loops.OpenApiClient.V1.Transactional;
 using Soenneker.Loops.OpenApiClient.V1.TransactionalEmails;
@@ -95,9 +96,15 @@ namespace Soenneker.Loops.OpenApiClient.V1
             get => new global::Soenneker.Loops.OpenApiClient.V1.Footers.FootersRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The lists property</summary>
+        [Obsolete("")]
         public global::Soenneker.Loops.OpenApiClient.V1.Lists.ListsRequestBuilder Lists
         {
             get => new global::Soenneker.Loops.OpenApiClient.V1.Lists.ListsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The mailingLists property</summary>
+        public global::Soenneker.Loops.OpenApiClient.V1.MailingLists.MailingListsRequestBuilder MailingLists
+        {
+            get => new global::Soenneker.Loops.OpenApiClient.V1.MailingLists.MailingListsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The themes property</summary>
         public global::Soenneker.Loops.OpenApiClient.V1.Themes.ThemesRequestBuilder Themes

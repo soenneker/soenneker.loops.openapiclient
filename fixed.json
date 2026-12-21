@@ -3,7 +3,7 @@
   "info": {
     "title": "Loops OpenAPI Spec",
     "description": "This is the OpenAPI Spec for the [Loops API](https://loops.so/docs/api).",
-    "version": "1.28.0"
+    "version": "1.29.0"
   },
   "servers": [
     {
@@ -3672,16 +3672,212 @@
         "tags": [
           "Mailing lists"
         ],
-        "summary": "List mailing lists",
+        "summary": "List mailing lists (legacy)",
         "description": "Retrieve a list of your account\u0027s mailing lists.",
-        "operationId": "ListMailingLists",
+        "operationId": "ListAllMailingLists",
         "responses": {
           "200": {
             "description": "Successful.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ListMailingLists200ResponseSchema"
+                  "$ref": "#/components/schemas/ListAllMailingLists200ResponseSchema"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Wrong HTTP request method."
+          }
+        },
+        "deprecated": true,
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/list-mailing-lists-v1",
+          "metadata": {
+            "sidebarTitle": "List mailing lists (legacy)"
+          },
+          "content": "\u003CWarning\u003EThis endpoint is deprecated. Use [List mailing lists](/api-reference/list-mailing-lists) instead.\u003C/Warning\u003E"
+        }
+      }
+    },
+    "/v1/mailing-lists": {
+      "get": {
+        "tags": [
+          "Mailing lists"
+        ],
+        "summary": "List mailing lists",
+        "description": "Retrieve a paginated list of mailing lists, most recently created first.",
+        "operationId": "ListMailingLists",
+        "parameters": [
+          {
+            "name": "perPage",
+            "in": "query",
+            "description": "How many results to return in each request. Must be between 10 and 50. Default is 20.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "A cursor to return a specific page of results. Cursors can be found from the \u0060pagination.nextCursor\u0060 value in each response.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListMailingListsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid \u0060perPage\u0060 value.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailingListFailureResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key."
+          },
+          "405": {
+            "description": "Wrong HTTP request method."
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/list-mailing-lists",
+          "metadata": {
+            "sidebarTitle": "List mailing lists"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Mailing lists"
+        ],
+        "summary": "Create a mailing list",
+        "description": "Create a new mailing list. New lists are private unless \u0060isPublic\u0060 is \u0060true\u0060.",
+        "operationId": "CreateMailingList",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMailingListRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Mailing list created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailingListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailingListFailureResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key."
+          },
+          "405": {
+            "description": "Wrong HTTP request method."
+          },
+          "200": {
+            "description": "Mailing list created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailingListResponse"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/create-mailing-list",
+          "metadata": {
+            "sidebarTitle": "Create a mailing list"
+          }
+        }
+      }
+    },
+    "/v1/mailing-lists/{mailingListId}": {
+      "get": {
+        "tags": [
+          "Mailing lists"
+        ],
+        "summary": "Get a mailing list",
+        "description": "Retrieve a single mailing list by ID.",
+        "operationId": "GetMailingList",
+        "responses": {
+          "200": {
+            "description": "Successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailingListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid \u0060mailingListId\u0060.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailingListFailureResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key."
+          },
+          "404": {
+            "description": "Mailing list not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailingListFailureResponse"
                 }
               }
             }
@@ -3696,9 +3892,95 @@
           }
         ],
         "x-mint": {
-          "href": "/api-reference/list-mailing-lists"
+          "href": "/api-reference/get-mailing-list",
+          "metadata": {
+            "sidebarTitle": "Get a mailing list"
+          }
         }
-      }
+      },
+      "post": {
+        "tags": [
+          "Mailing lists"
+        ],
+        "summary": "Update a mailing list",
+        "description": "Update a mailing list\u0027s name, description, or visibility. At least one field must be provided. Send an empty \u0060description\u0060 to clear it.",
+        "operationId": "UpdateMailingList",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMailingListRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Mailing list updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailingListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid \u0060mailingListId\u0060 or request body.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailingListFailureResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key."
+          },
+          "404": {
+            "description": "Mailing list not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailingListFailureResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Wrong HTTP request method."
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/update-mailing-list",
+          "content": "\u003CInfo\u003EAt least one field must be provided. Send an empty string as \u0060description\u0060 to clear it.\u003C/Info\u003E",
+          "metadata": {
+            "description": "Update a mailing list\u0027s name, description, or visibility.",
+            "sidebarTitle": "Update a mailing list"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "mailingListId",
+          "in": "path",
+          "description": "The ID of the mailing list.",
+          "required": true,
+          "schema": {
+            "examples": [
+              "clm2k8j4h6g0f8d6s4a2b0z8"
+            ],
+            "type": "string"
+          }
+        }
+      ]
     },
     "/v1/themes/{themeId}": {
       "get": {
@@ -7851,6 +8133,209 @@
           },
           "type": {
             "$ref": "#/components/schemas/ContactPropertyType"
+          }
+        }
+      },
+      "MailingListResponse": {
+        "examples": [
+          {
+            "id": "clm2k8j4h6g0f8d6s4a2b0z8",
+            "name": "Product updates",
+            "description": "Monthly product news and release notes",
+            "isPublic": true,
+            "createdAt": "2025-06-29T07:47:39.370Z",
+            "updatedAt": "2025-06-29T07:47:39.370Z"
+          }
+        ],
+        "required": [
+          "id",
+          "name",
+          "description",
+          "isPublic",
+          "createdAt",
+          "updatedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "examples": [
+              "clm2k8j4h6g0f8d6s4a2b0z8"
+            ],
+            "type": "string",
+            "description": "The ID of the mailing list."
+          },
+          "name": {
+            "examples": [
+              "Product updates"
+            ],
+            "type": "string",
+            "description": "The name of the mailing list."
+          },
+          "description": {
+            "examples": [
+              "Monthly product news and release notes"
+            ],
+            "type": "string",
+            "description": "The description of the mailing list. An empty string if no description is set."
+          },
+          "isPublic": {
+            "examples": [
+              true
+            ],
+            "type": "boolean",
+            "description": "Whether the mailing list is public (\u0060true\u0060) or private (\u0060false\u0060). Public lists appear in every contact\u0027s preference center, where contacts can subscribe to them. Private lists appear only to contacts already on the list, who can unsubscribe there."
+          },
+          "createdAt": {
+            "examples": [
+              "2025-06-29T07:47:39.370Z"
+            ],
+            "type": "string",
+            "description": "ISO 8601 timestamp for when the mailing list was created.",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "examples": [
+              "2025-06-29T07:47:39.370Z"
+            ],
+            "type": "string",
+            "description": "ISO 8601 timestamp for when the mailing list was last updated.",
+            "format": "date-time"
+          }
+        }
+      },
+      "ListMailingListsResponse": {
+        "examples": [
+          {
+            "pagination": {
+              "totalResults": 2,
+              "returnedResults": 2,
+              "perPage": 20,
+              "totalPages": 1,
+              "nextCursor": null,
+              "nextPage": null
+            },
+            "data": [
+              {
+                "id": "clm2k8j4h6g0f8d6s4a2b0z8",
+                "name": "Product updates",
+                "description": "Monthly product news and release notes",
+                "isPublic": true,
+                "createdAt": "2025-06-29T07:47:39.370Z",
+                "updatedAt": "2025-06-29T07:47:39.370Z"
+              },
+              {
+                "id": "clm3p9r5t7v1x3z5b7d9f1h3",
+                "name": "Beta testers",
+                "description": "",
+                "isPublic": false,
+                "createdAt": "2025-06-30T12:00:00.000Z",
+                "updatedAt": "2025-06-30T12:00:00.000Z"
+              }
+            ]
+          }
+        ],
+        "required": [
+          "pagination",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailingListResponse"
+            }
+          }
+        }
+      },
+      "CreateMailingListRequest": {
+        "examples": [
+          {
+            "name": "Product updates",
+            "description": "Monthly product news and release notes",
+            "isPublic": true
+          }
+        ],
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "examples": [
+              "Product updates"
+            ],
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "The name of the mailing list. At most 255 characters."
+          },
+          "description": {
+            "examples": [
+              "Monthly product news and release notes"
+            ],
+            "maxLength": 1000,
+            "type": "string",
+            "description": "An optional description of the mailing list. At most 1000 characters."
+          },
+          "isPublic": {
+            "examples": [
+              true
+            ],
+            "type": "boolean",
+            "description": "Whether the mailing list is public. Default \u0060false\u0060. Public lists appear in every contact\u0027s preference center, where contacts can subscribe to them. Private lists appear only to contacts already on the list, who can unsubscribe there."
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateMailingListRequest": {
+        "examples": [
+          {
+            "name": "Product news",
+            "description": ""
+          }
+        ],
+        "minProperties": 1,
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "The name of the mailing list. At most 255 characters."
+          },
+          "description": {
+            "maxLength": 1000,
+            "type": "string",
+            "description": "The description of the mailing list. At most 1000 characters. Send an empty string to clear it."
+          },
+          "isPublic": {
+            "type": "boolean",
+            "description": "Whether the mailing list is public. Public lists appear in every contact\u0027s preference center, where contacts can subscribe to them. Private lists appear only to contacts already on the list, who can unsubscribe there."
+          }
+        },
+        "additionalProperties": false,
+        "description": "At least one field must be provided."
+      },
+      "MailingListFailureResponse": {
+        "examples": [
+          {
+            "message": "Mailing list not found."
+          }
+        ],
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "examples": [
+              "Mailing list not found."
+            ],
+            "type": "string"
           }
         }
       },
@@ -14209,7 +14694,7 @@
           "$ref": "#/components/schemas/ContactProperty"
         }
       },
-      "ListMailingLists200ResponseSchema": {
+      "ListAllMailingLists200ResponseSchema": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/MailingList"
@@ -19688,7 +20173,7 @@
     },
     {
       "name": "Mailing lists",
-      "description": "View mailing lists"
+      "description": "Create, view, and update mailing lists"
     },
     {
       "name": "Themes",
@@ -23163,7 +23648,7 @@
         "$ref": "#/components/schemas/ContactProperty"
       }
     },
-    "ListMailingLists200Response": {
+    "ListAllMailingLists200Response": {
       "type": "array",
       "items": {
         "$ref": "#/components/schemas/MailingList"
